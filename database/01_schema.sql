@@ -56,10 +56,8 @@ CREATE TABLE public.rol (
 CREATE TABLE public.usuario (
     id_usuario uuid DEFAULT gen_random_uuid() NOT NULL,
     id_persona uuid NOT NULL,
-    correo character varying(150) NOT NULL,
+    username character varying(50) NOT NULL,
     password_hash character varying(255) NOT NULL,
-    intentos_fallidos integer DEFAULT 0 NOT NULL,
-    bloqueado_hasta timestamp without time zone,
     estado boolean DEFAULT true NOT NULL,
     fecha_creacion timestamp without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL
 );
@@ -119,14 +117,6 @@ ALTER TABLE ONLY public.usuario_rol
 
 
 --
--- Name: usuario usuario_correo_key; Type: CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.usuario
-    ADD CONSTRAINT usuario_correo_key UNIQUE (correo);
-
-
---
 -- Name: usuario usuario_id_persona_key; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -148,6 +138,14 @@ ALTER TABLE ONLY public.usuario
 
 ALTER TABLE ONLY public.usuario_rol
     ADD CONSTRAINT usuario_rol_pkey PRIMARY KEY (id_usuario_rol);
+
+
+--
+-- Name: usuario usuario_username_key; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.usuario
+    ADD CONSTRAINT usuario_username_key UNIQUE (username);
 
 
 --

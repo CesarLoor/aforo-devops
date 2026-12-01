@@ -15,9 +15,9 @@ import { PersonaModule } from './persona/persona.module.js';
         type: 'postgres',
         host: config.get('DB_HOST', 'localhost'),
         port: Number(config.get('DB_PORT', 5434)),
-        username: config.get('DB_USER', 'aforo'),
+        username: config.get('DB_USER', 'biblioteca'),
         password: config.getOrThrow<string>('POSTGRES_PASSWORD'),
-        database: config.get('DB_NAME', 'aforo_db'),
+        database: config.get('DB_NAME', 'biblioteca_db'),
         autoLoadEntities: true,
         // Las tablas se crean con SQL (database/01_schema.sql); TypeORM no debe modificarlas
         synchronize: false,
