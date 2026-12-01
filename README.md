@@ -1,1 +1,1 @@
-# Aforo · Plataforma de Gestión de Eventos
+# Sistema Bibliotecario
