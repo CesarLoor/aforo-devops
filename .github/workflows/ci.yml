@@ -1,4 +1,4 @@
-name: CI - Backend Persona
+name: CI - Backend
 on:
   push:
     branches: [desarrollo, pruebas, master]
@@ -27,15 +27,15 @@ jobs:
       - name: Analisis estatico con ESLint
         run: npm run lint
       # rootDir de Jest es src/, por eso la ruta de cobertura va sin "src/"
-      - name: Pruebas unitarias y cobertura de PersonaService
-        run: npm run test:unit -- --coverage --collectCoverageFrom=persona/persona.service.ts
+      - name: Pruebas unitarias y cobertura de PersonaService y RolService
+        run: npm run test:unit -- --coverage --collectCoverageFrom=persona/persona.service.ts --collectCoverageFrom=rol/rol.service.ts
       - name: Compilar backend NestJS
         run: npm run build
       - name: Guardar reporte de cobertura
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: cobertura-persona
+          name: cobertura-backend
           path: backend/coverage/
           if-no-files-found: warn
 
