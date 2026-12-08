@@ -68,7 +68,7 @@ describe('PersonaService', () => {
     // ASSERT
     expect(repo.create).toHaveBeenCalledWith(dto);
     expect(repo.save).toHaveBeenCalledWith(persona);
-    expect(resultado).toEqual({});
+    expect(resultado).toEqual(persona);
   });
 
   it('C02: rechaza una identificación duplicada', async () => {
