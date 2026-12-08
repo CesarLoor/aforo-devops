@@ -58,7 +58,7 @@ describe('RolService', () => {
 
     expect(repo.create).toHaveBeenCalledWith(dto);
     expect(repo.save).toHaveBeenCalledWith(rol);
-    expect(resultado).toEqual({});
+    expect(resultado).toEqual(rol);
   });
 
   it('C02: rechaza un nombre duplicado', async () => {
