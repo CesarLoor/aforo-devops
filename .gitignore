@@ -4,3 +4,8 @@ dist/
 coverage/
 *.tsbuildinfo
 settings.json
+lab04-kit/
+
+*.lab04.bak
+
+backend/coverage/
