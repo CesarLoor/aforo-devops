@@ -1,0 +1,47 @@
+== F01-F03 Registro, duplicado y login previo ==
+F01 POST /auth/registro             -> 201 (esperado 201)
+F02 registro duplicado              -> 409 (esperado 409)
+F03 login sin verificar correo      -> 401 (esperado 401)
+== F04-F06 Codigo OTP (recibido en Mailpit) ==
+F04 codigo incorrecto               -> 400 (esperado 400)
+F05 codigo correcto                 -> 201 (esperado 201)
+F06 reutilizacion del codigo        -> 400 (esperado 400)
+== F07-F08 Login ==
+F07 clave incorrecta                -> 401 (esperado 401)
+F08 login valido                    -> 201 (esperado 201)
+    token_type=Bearer expires_in=30m
+== F09-F12 Permisos del rol LECTOR ==
+F09 GET /auth/perfil sin token      -> 401 (esperado 401)
+F10 GET /auth/perfil con token      -> 200 {"id_usuario":"0bb4d21c-3775-4854-a65b-58665d6a2500","username":"lector_ce1cf429","roles":["LECTOR"]}
+F11 token invalido                  -> 401 (esperado 401)
+F12 /auth/admin/usuarios como LECTOR-> 403 (esperado 403)
+== F13-F16 Proteccion de Persona y Rol ==
+/persona  sin JWT -> 401 | con JWT LECTOR -> 403   (esperado 401 | 403)
+/rol  sin JWT -> 401 | con JWT LECTOR -> 403   (esperado 401 | 403)
+== F17 Persistencia en PostgreSQL ==
+    username     | identificacion | nombre | correo_verificado 
+-----------------+----------------+--------+-------------------
+ lector_ce1cf429 | L04-ce1cf429   | LECTOR | t
+(1 row)
+
+
+ longitud_resumen | intentos | usado 
+------------------+----------+-------
+               64 |        1 | t
+(1 row)
+
+
+== F18 Acceso como ADMINISTRADOR ==
+INSERT 0 1
+
+    username     |    nombre     
+-----------------+---------------
+ lector_ce1cf429 | LECTOR
+ lector_ce1cf429 | ADMINISTRADOR
+(2 rows)
+
+
+login como ADMINISTRADOR -> 201 (esperado 201)
+/auth/admin/usuarios -> 200 (esperado 200)
+/persona -> 200 (esperado 200)
+/rol -> 200 (esperado 200)

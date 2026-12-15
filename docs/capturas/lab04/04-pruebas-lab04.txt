@@ -1,0 +1,95 @@
+
+> backend@0.0.1 test
+> node --experimental-vm-modules node_modules/jest/bin/jest.js codigo.service.spec.ts --runInBand
+
+(node:36500) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Test Suites: 1 passed, 1 total
+Tests:       3 passed, 3 total
+Snapshots:   0 total
+Time:        0.864 s, estimated 1 s
+Ran all test suites matching codigo.service.spec.ts.
+
+> backend@0.0.1 test:e2e:lab04
+> node --experimental-vm-modules node_modules/jest/bin/jest.js --config test/jest-lab04.json --runInBand
+
+(node:23048) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[Nest] 23048  - 15/12/2026, 8:21:23   ERROR [ExceptionsHandler] QueryFailedError: fallo controlado para rollback
+    at PostgresQueryRunner.query (C:\Users\csar_\Desktop\Construcción\aforo-devops\backend\src\driver\postgres\PostgresQueryRunner.ts:346:19)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at InsertQueryBuilder.execute (C:\Users\csar_\Desktop\Construcción\aforo-devops\backend\src\query-builder\InsertQueryBuilder.ts:166:33)
+    at SubjectExecutor.executeInsertOperations (C:\Users\csar_\Desktop\Construcción\aforo-devops\backend\src\persistence\SubjectExecutor.ts:435:42)
+    at SubjectExecutor.execute (C:\Users\csar_\Desktop\Construcción\aforo-devops\backend\src\persistence\SubjectExecutor.ts:137:9)
+    at EntityPersistExecutor.execute (C:\Users\csar_\Desktop\Construcción\aforo-devops\backend\src\persistence\EntityPersistExecutor.ts:190:21)
+    at C:\Users\csar_\Desktop\Construcción\aforo-devops\backend\src\auth\auth.service.ts:70:9
+    at EntityManager.transaction (C:\Users\csar_\Desktop\Construcción\aforo-devops\backend\src\entity-manager\EntityManager.ts:159:28)
+    at AuthService.registrar (C:\Users\csar_\Desktop\Construcción\aforo-devops\backend\src\auth\auth.service.ts:48:20)
+    at C:\Users\csar_\Desktop\Construcción\aforo-devops\backend\node_modules\@nestjs\core\router\router-execution-context.js:117:62
+    at AuthController.registro (C:\Users\csar_\Desktop\Construcción\aforo-devops\backend\node_modules\@nestjs\core\router\router-proxy.js:6:17) {
+  query: 'INSERT INTO "usuario_rol"("id_usuario_rol", "id_usuario", "id_rol", "fecha_asignacion", "estado") VALUES (DEFAULT, $1, $2, DEFAULT, $3) RETURNING "id_usuario_rol", "fecha_asignacion", "estado"',
+  parameters: [
+    '2d461f97-52c6-4ab3-a819-558764d1f892',
+    '2e18dc79-9cb2-408f-878f-c53b6cc80d4a',
+    true
+  ],
+  driverError: error: fallo controlado para rollback
+      at C:\Users\csar_\Desktop\Construcción\aforo-devops\backend\node_modules\pg\lib\client.js:694:17
+      at processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at PostgresQueryRunner.query (C:\Users\csar_\Desktop\Construcción\aforo-devops\backend\src\driver\postgres\PostgresQueryRunner.ts:275:25)
+      at InsertQueryBuilder.execute (C:\Users\csar_\Desktop\Construcción\aforo-devops\backend\src\query-builder\InsertQueryBuilder.ts:166:33)
+      at SubjectExecutor.executeInsertOperations (C:\Users\csar_\Desktop\Construcción\aforo-devops\backend\src\persistence\SubjectExecutor.ts:435:42)
+      at SubjectExecutor.execute (C:\Users\csar_\Desktop\Construcción\aforo-devops\backend\src\persistence\SubjectExecutor.ts:137:9)
+      at EntityPersistExecutor.execute (C:\Users\csar_\Desktop\Construcción\aforo-devops\backend\src\persistence\EntityPersistExecutor.ts:190:21)
+      at C:\Users\csar_\Desktop\Construcción\aforo-devops\backend\src\auth\auth.service.ts:70:9
+      at EntityManager.transaction (C:\Users\csar_\Desktop\Construcción\aforo-devops\backend\src\entity-manager\EntityManager.ts:159:28)
+      at AuthService.registrar (C:\Users\csar_\Desktop\Construcción\aforo-devops\backend\src\auth\auth.service.ts:48:20)
+      at C:\Users\csar_\Desktop\Construcción\aforo-devops\backend\node_modules\@nestjs\core\router\router-execution-context.js:117:62
+      at AuthController.registro (C:\Users\csar_\Desktop\Construcción\aforo-devops\backend\node_modules\@nestjs\core\router\router-proxy.js:6:17) {
+    length: 146,
+    severity: 'ERROR',
+    code: 'P0001',
+    detail: undefined,
+    hint: undefined,
+    position: undefined,
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: 'PL/pgSQL function lab04_fallar_rol() line 2 at RAISE',
+    schema: undefined,
+    table: undefined,
+    column: undefined,
+    dataType: undefined,
+    constraint: undefined,
+    file: 'pl_exec.c',
+    line: '3913',
+    routine: 'exec_stmt_raise'
+  },
+  length: 146,
+  severity: 'ERROR',
+  code: 'P0001',
+  detail: undefined,
+  hint: undefined,
+  position: undefined,
+  internalPosition: undefined,
+  internalQuery: undefined,
+  where: 'PL/pgSQL function lab04_fallar_rol() line 2 at RAISE',
+  schema: undefined,
+  table: undefined,
+  column: undefined,
+  dataType: undefined,
+  constraint: undefined,
+  file: 'pl_exec.c',
+  line: '3913',
+  routine: 'exec_stmt_raise'
+}
+Test Suites: 1 passed, 1 total
+Tests:       8 passed, 8 total
+Snapshots:   0 total
+Time:        4.757 s, estimated 6 s
+Ran all test suites.
+
+> backend@0.0.1 build
+> nest build
+
+Pruebas de Lab 04 y build finalizados.
+
